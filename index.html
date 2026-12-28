@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1a33" />
+    <meta name="description" content="Frostbound: a sliding ice puzzle in 20 rooms." />
+    <title>Frostbound</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23173556'/%3E%3Cpath d='M16 4c3 6 9 9 9 15a9 9 0 0 1-18 0c0-6 6-9 9-15z' fill='%23e8501c'/%3E%3Cpath d='M16 13c2 3 5 4 5 8a5 5 0 0 1-10 0c0-4 3-5 5-8z' fill='%23ffd078'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body data-screen="title">
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <main id="title" class="screen">
+      <div class="intro">
+        <h1>Frostbound</h1>
+        <p class="lead">You are a small flame on very slippery ice. Gather the embers and light the hearth.</p>
+        <div class="row">
+          <button id="play" class="primary">Play</button>
+          <button id="open-levels">All levels</button>
+        </div>
+        <p class="keys">
+          <span class="for-mouse"><kbd>Arrows</kbd> or <kbd>WASD</kbd> to slide. <kbd>Z</kbd> undo, <kbd>R</kbd> restart, <kbd>H</kbd> hint, <kbd>M</kbd> sound.</span>
+          <span class="for-touch">Swipe to slide, or tap the side you want to go to.</span>
+        </p>
+      </div>
+      <div class="stage" data-stage="title"></div>
+    </main>
+
+    <main id="levels" class="screen">
+      <header class="bar">
+        <button id="levels-back" class="icon" data-icon="back" aria-label="Back to title"></button>
+        <h2>Levels</h2>
+        <p id="total-stars" class="count"></p>
+      </header>
+      <div id="chapters"></div>
+    </main>
+
+    <main id="game" class="screen">
+      <header class="bar">
+        <button id="to-levels" class="icon" data-icon="back" aria-label="All levels"></button>
+        <h2 id="level-name"></h2>
+        <button id="mute" class="icon" data-icon="sound"></button>
+        <button id="pause" class="icon" data-icon="pause" aria-label="Pause"></button>
+      </header>
+      <p class="stats">
+        <span>Moves <b id="moves">0</b></span>
+        <span>Par <b id="par">0</b></span>
+        <span>Best <b id="best">-</b></span>
+      </p>
+      <div class="stage" id="board" data-stage="game"></div>
+      <p id="message" aria-live="polite"></p>
+      <footer class="tools">
+        <button id="undo"><i data-icon="undo"></i>Undo</button>
+        <button id="restart"><i data-icon="restart"></i>Restart</button>
+        <button id="hint"><i data-icon="hint"></i>Hint</button>
+      </footer>
+    </main>
+
+    <dialog id="panel" aria-labelledby="panel-title">
+      <h2 id="panel-title"></h2>
+      <div id="panel-stars" class="stars" role="img"></div>
+      <p id="panel-text"></p>
+      <div id="panel-actions"></div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

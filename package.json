@@ -1,0 +1,22 @@
+{
+  "name": "frostbound",
+  "version": "1.0.0",
+  "description": "A sliding ice puzzle with a breadth-first solver behind its hints and tests.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "mine": "node tools/mine-levels.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
